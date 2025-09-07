@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>إرسال البريد الإلكتروني - مشروع دجانغو</title>
+  <style>
+    body{font-family: Arial, sans-serif;background:#f4f6f9;color:#333;margin:0}
+    .container{max-width:800px;margin:50px auto;background:#fff;border-radius:14px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+    header{background:linear-gradient(135deg,#4CAF50,#2e7d32);color:#fff;padding:16px;border-radius:12px;text-align:center}
+    header h2{margin:0;font-size:22px;letter-spacing:.5px}
+    h1{font-size:26px;text-align:center;margin:22px 0 6px}
+    p.lead{text-align:center;color:#555;margin-bottom:26px}
+    .form-group{margin-bottom:18px}
+    label{display:block;margin-bottom:8px;font-weight:700}
+    input[type="text"],input[type="email"],textarea{
+      width:100%;padding:12px 14px;border:1px solid #e5e7eb;border-radius:10px;box-sizing:border-box;font-size:16px;outline:none
+    }
+    input:focus,textarea:focus{border-color:#4CAF50;box-shadow:0 0 0 3px rgba(76,175,80,.15)}
+    textarea{min-height:150px;resize:vertical}
+    button{
+      background:#4CAF50;color:#fff;border:none;padding:12px 18px;font-size:17px;border-radius:10px;cursor:pointer;
+      transition:transform .06s ease, background .3s ease; font-weight:700
+    }
+    button:hover{background:#45a049;transform:translateY(-1px)}
+    .image{margin-top:20px;border-radius:12px;overflow:hidden}
+    .image img{display:block;width:100%;height:auto}
+    footer{text-align:center;margin-top:26px;color:#777;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h2>إرسال بريد إلكتروني - مشروع دجانغو</h2>
+    </header>
+
+    <h1>إرسال بريد إلكتروني للأستاذ</h1>
+    <p class="lead">اكتب التفاصيل ثم اضغط إرسال. سيتم تضمين التاريخ تلقائياً.</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="id_subject">الموضوع</label>
+        {{ form.subject }}
+      </div>
+
+      <div class="form-group">
+        <label for="id_message">الرسالة</label>
+        {{ form.message }}
+      </div>
+
+      <div class="form-group">
+        <label for="id_recipient">البريد الإلكتروني للمستلم</label>
+        {{ form.recipient }}
+      </div>
+
+      <button type="submit">إرسال البريد الإلكتروني</button>
+    </form>
+
+    <div class="image">
+      <img src="https://via.placeholder.com/1200x450" alt="صورة مميزة للمشروع">
+    </div>
+
+    <footer>
+      <p>مصمم بعناية | التاريخ: {{ current_date }}</p>
+    </footer>
+  </div>
+</body>
+</html>

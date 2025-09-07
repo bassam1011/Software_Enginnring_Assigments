@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تم الإرسال</title>
+  <style>
+    body{font-family:Arial, sans-serif;background:#f4f6f9;color:#333;margin:0}
+    .container{max-width:800px;margin:60px auto;background:#fff;border-radius:14px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,.08);text-align:center}
+    header{background:linear-gradient(135deg,#4CAF50,#2e7d32);color:#fff;padding:16px;border-radius:12px}
+    h1{margin:18px 0 8px;font-size:26px}
+    p{font-size:16px}
+    footer{margin-top:24px;color:#777}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h2>تم إرسال البريد الإلكتروني بنجاح!</h2>
+    </header>
+    <h1>شكرًا لك</h1>
+    <p>تم إرسال بريدك الإلكتروني إلى الأستاذ بنجاح.</p>
+    <footer>التاريخ: {{ current_date }}</footer>
+  </div>
+</body>
+</html>
